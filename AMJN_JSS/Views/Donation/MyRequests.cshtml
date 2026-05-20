@@ -1,0 +1,188 @@
+﻿@model IEnumerable<AMJN_JSS.Models.Entities.DonationRequest>
+
+@{
+    ViewData["Title"] = "My Support History";
+}
+
+<style>
+
+    .status-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        transition: 0.3s;
+        height: 100%;
+    }
+
+        .status-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+    .badge-pill-custom {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fffbeb;
+        color: #92400e;
+        border: 1px solid #fef3c7;
+    }
+
+    .status-approved {
+        background: #f0fdf4;
+        color: #166534;
+        border: 1px solid #dcfce7;
+    }
+
+    .status-rejected {
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fee2e2;
+    }
+
+    /* HEADER */
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+
+    @@media (max-width: 768px) {
+
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .status-card {
+            padding: 20px !important;
+        }
+
+        .badge-pill-custom {
+            font-size: 0.65rem;
+            padding: 5px 12px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+
+        h2 {
+            font-size: 1.4rem;
+        }
+
+        .status-card h5 {
+            font-size: 1rem;
+        }
+
+        .status-card p {
+            font-size: 0.9rem;
+        }
+    }
+
+</style>
+
+<div class="container py-3">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h2 class="fw-bold text-dark mb-0">
+                My Requests
+            </h2>
+
+            <p class="text-muted small mb-0">
+                Track and manage your personal donation applications.
+            </p>
+
+        </div>
+
+        <a asp-action="Create"
+               class="btn btn-primary px-4 rounded-pill fw-bold">
+
+            <i class="bi bi-plus-lg me-2"></i>
+            New Request
+
+        </a>
+
+    </div>
+
+    <!-- GRID -->
+
+    <div class="row g-4">
+
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center py-5">
+
+                <p class="text-muted">
+                    You haven't submitted any requests yet.
+                </p>
+
+            </div>
+        }
+
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="status-card shadow-sm p-4">
+
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+
+                        <h5 class="fw-bold text-dark mb-0">
+                            @item.Title
+                        </h5>
+
+                        @{
+                            var statusClass =
+                                item.Status == AMJN_JSS.Models.Entities.DonationRequest.RequestStatus.Approved
+                                ? "status-approved"
+                                : item.Status == AMJN_JSS.Models.Entities.DonationRequest.RequestStatus.Rejected
+                                ? "status-rejected"
+                                : "status-pending";
+                        }
+
+                        <span class="badge-pill-custom @statusClass">
+                            @item.Status
+                        </span>
+
+                    </div>
+
+                    <p class="text-muted small mb-4">
+                        @item.Description
+                    </p>
+
+                    <div class="border-top pt-3 small">
+
+                        <span class="text-muted">
+                            Submitted:
+                        </span>
+
+                        <strong>
+                            @item.DateCreated.ToString("MMM dd, yyyy")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,295 @@
+﻿@model IEnumerable<AMJN_JSS.Models.Entities.User>
+
+@{
+    ViewData["Title"] = "Jamaat Members";
+}
+
+<style>
+
+    .member-stats {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+
+    .table thead {
+        background-color: #f8fafc;
+    }
+
+        .table thead th {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 15px;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+    .user-avatar {
+        width: 35px;
+        height: 35px;
+        background: #1e3a8a;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-weight: bold;
+        font-size: 0.8rem;
+    }
+
+    .search-input {
+        border-radius: 8px 0 0 8px;
+        border-right: none;
+    }
+
+    .search-btn {
+        border-radius: 0 8px 8px 0;
+        background-color: #1e3a8a;
+        color: white;
+    }
+
+    /* ===== RESPONSIVE ===== */
+
+    @@media (max-width: 768px) {
+
+        .d-flex.justify-content-between {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 15px;
+        }
+
+        .input-group {
+            width: 100% !important;
+        }
+
+        .member-stats {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table thead th,
+        .table tbody td {
+            font-size: 0.85rem;
+            padding: 12px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+
+        h2 {
+            font-size: 1.4rem;
+        }
+
+        .member-stats h4 {
+            font-size: 1.3rem;
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            font-size: 0.75rem;
+        }
+    }
+
+</style>
+
+<div class="container-fluid">
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+
+        <div>
+
+            <nav aria-label="breadcrumb">
+
+                <ol class="breadcrumb mb-1">
+
+                    <li class="breadcrumb-item">
+                        <a asp-action="Index" class="text-decoration-none">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="breadcrumb-item active">
+                        Members
+                    </li>
+
+                </ol>
+
+            </nav>
+
+            <h2 class="fw-bold text-dark mb-0">
+                Jamaat Members
+            </h2>
+
+            <p class="text-muted small mb-0">
+                Viewing all registered members under your local jurisdiction.
+            </p>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div class="input-group" style="max-width: 300px; width:100%;">
+
+            <input type="text"
+                   id="memberSearch"
+                   class="form-control form-control-sm search-input"
+                   placeholder="Search by name or email...">
+
+            <button class="btn btn-sm search-btn px-3">
+                <i class="bi bi-search"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="row mb-4">
+
+        <div class="col-12 col-md-4">
+
+            <div class="member-stats shadow-sm">
+
+                <div class="fs-2 text-primary">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <div>
+
+                    <h4 class="fw-bold mb-0">
+                        @Model.Count()
+                    </h4>
+
+                    <small class="text-muted text-uppercase fw-bold" style="font-size:0.65rem;">
+                        Total Members
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-container table-responsive">
+
+        <table class="table table-hover mb-0" id="membersTable">
+
+            <thead>
+
+                <tr>
+                    <th></th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Date</th>
+                    <th class="text-center">Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            No members registered yet.
+                        </td>
+                    </tr>
+                }
+
+                @foreach (var user in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <div class="user-avatar">
+                                @(user.FullName?.Substring(0, 1).ToUpper() ?? "U")
+                            </div>
+                        </td>
+
+                        <td class="fw-bold text-dark">
+                            @user.FullName
+                        </td>
+
+                        <td class="text-muted">
+                            @user.Email
+                        </td>
+
+                        <td class="small text-muted">
+                            Member Since: 2026
+                        </td>
+
+                        <td class="text-center">
+
+                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 border border-success border-opacity-25">
+
+                                <i class="bi bi-patch-check-fill me-1"></i>
+
+                                Verified
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function () {
+
+            $("#memberSearch").on("keyup", function () {
+
+                var value = $(this).val().toLowerCase();
+
+                $("#membersTable tbody tr").filter(function () {
+
+                    $(this).toggle(
+                        $(this).text().toLowerCase().indexOf(value) > -1
+                    );
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+}

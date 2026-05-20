@@ -1,0 +1,319 @@
+﻿@model AMJN_JSS.Models.Entities.DonationRequest
+
+@{
+    ViewData["Title"] = "New Support Request";
+}
+
+<style>
+
+    .form-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        padding: 40px;
+    }
+
+    .form-label {
+        font-weight: 700;
+        color: #334155;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 12px 15px;
+        border: 1px solid #cbd5e1;
+        transition: all 0.2s;
+    }
+
+        .form-control:focus {
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+    .btn-submit {
+        background-color: #1e3a8a;
+        color: white;
+        font-weight: 700;
+        padding: 12px 30px;
+        border-radius: 8px;
+        border: none;
+    }
+
+        .btn-submit:hover {
+            background-color: #1e40af;
+            color: white;
+        }
+
+    .guide-box {
+        background-color: #eff6ff;
+        border-radius: 12px;
+        padding: 20px;
+        border-left: 5px solid #1e3a8a;
+    }
+
+    /* ===== MOBILE RESPONSIVENESS ===== */
+
+    @@media (max-width: 768px) {
+
+        .form-card {
+            padding: 25px 20px;
+            border-radius: 12px;
+        }
+
+        .container-fluid {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+        }
+
+        h5 {
+            font-size: 1rem;
+        }
+
+        .form-control {
+            padding: 10px 12px;
+            font-size: 0.9rem;
+        }
+
+        .guide-box {
+            padding: 15px;
+        }
+        /* Stack bank inputs */
+
+        .row .col-md-6 {
+            width: 100%;
+        }
+        /* Stack buttons */
+
+        .d-flex {
+            flex-direction: column;
+            gap: 12px;
+            align-items: stretch !important;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 11px;
+            font-size: 0.9rem;
+        }
+
+        .d-flex a {
+            text-align: center;
+        }
+    }
+
+    /* Extra small phones */
+
+    @@media (max-width: 360px) {
+
+        .form-card {
+            padding: 20px 15px;
+        }
+
+        .form-label {
+            font-size: 0.75rem;
+        }
+
+        .form-control {
+            font-size: 0.85rem;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+        }
+
+        h5 {
+            font-size: 0.9rem;
+        }
+    }
+
+</style>
+
+<div class="container-fluid py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <!-- HEADER -->
+
+            <div class="mb-4 text-center">
+
+                <h2 class="fw-bold text-dark">
+                    Submit Support Request
+                </h2>
+
+                <p class="text-muted">
+                    Your request will be sent to your local Jamaat President for initial verification.
+                </p>
+
+            </div>
+
+            <div class="form-card">
+
+                <form asp-action="Create" method="post">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-4"></div>
+
+                    <!-- SECTION 1 -->
+
+                    <h5 class="fw-bold mb-4 text-primary">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Request Details
+                    </h5>
+
+                    <div class="mb-4">
+
+                        <label asp-for="Title"
+                               class="form-label">
+                            Title of Need
+                        </label>
+
+                        <input asp-for="Title"
+                               class="form-control"
+                               placeholder="e.g. Educational Fees Support or Medical Assistance" />
+
+                        <span asp-validation-for="Title"
+                              class="text-danger small"></span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="Description"
+                               class="form-label">
+                            Full Reason / Situation
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Please provide enough detail so the President can verify the urgency..."></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="text-danger small"></span>
+
+                    </div>
+
+                    <hr class="my-5 opacity-25" />
+
+                    <!-- SECTION 2 -->
+
+                    <h5 class="fw-bold mb-4 text-primary">
+
+                        <i class="bi bi-credit-card me-2"></i>
+                        Disbursement Account
+
+                    </h5>
+
+                    <div class="guide-box mb-4">
+
+                        <small class="text-primary fw-bold d-block mb-1">
+                            IMPORTANT:
+                        </small>
+
+                        <p class="small text-muted mb-0">
+                            Ensure the bank details below are your own.
+                            Funds will be transferred directly to this account by donors.
+                        </p>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="AccountName"
+                               class="form-label">
+                            Account Holder Name
+                        </label>
+
+                        <input asp-for="AccountName"
+                               class="form-control"
+                               placeholder="The exact name on your bank profile" />
+
+                        <span asp-validation-for="AccountName"
+                              class="text-danger small"></span>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-4">
+
+                            <label asp-for="BankName"
+                                   class="form-label">
+                                Bank Name
+                            </label>
+
+                            <input asp-for="BankName"
+                                   class="form-control"
+                                   placeholder="e.g. Zenith, Access, Kuda" />
+
+                            <span asp-validation-for="BankName"
+                                  class="text-danger small"></span>
+
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+
+                            <label asp-for="AccountNumber"
+                                   class="form-label">
+                                Account Number
+                            </label>
+
+                            <input asp-for="AccountNumber"
+                                   class="form-control"
+                                   placeholder="10-digit account number" />
+
+                            <span asp-validation-for="AccountNumber"
+                                  class="text-danger small"></span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+
+                        <a asp-action="Index"
+                               class="text-decoration-none text-muted fw-bold small">
+
+                            CANCEL
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-submit shadow-sm">
+
+                            SUBMIT FOR VERIFICATION
+                            <i class="bi bi-send-fill ms-2"></i>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <p class="text-center text-muted mt-4 small">
+
+                By submitting, you agree that your details will be visible
+                to your Local President and potential donors if approved.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>

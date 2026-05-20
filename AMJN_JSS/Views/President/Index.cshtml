@@ -1,0 +1,349 @@
+﻿@model IEnumerable<AMJN_JSS.Models.Entities.DonationRequest>
+
+@{
+    ViewData["Title"] = "President Dashboard";
+    var approvedRequests = ViewData["ApprovedRequests"] as IEnumerable<AMJN_JSS.Models.Entities.DonationRequest> ?? new List<AMJN_JSS.Models.Entities.DonationRequest>();
+}
+
+<style>
+
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    /* CARD */
+
+    .mgmt-card {
+        background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+        color: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 2rem;
+    }
+
+    /* TABLE WRAPPER */
+
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+
+    .table thead {
+        background: #f8fafc;
+    }
+
+        .table thead th {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 15px;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+    .table tbody td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+    /* BUTTONS */
+
+    .btn-nizam-blue {
+        background: #1e3a8a;
+        color: white;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+        .btn-nizam-blue:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+    .btn-nizam-outline {
+        border: 1px solid #e2e8f0;
+        background: white;
+        border-radius: 6px;
+        color: #475569;
+    }
+
+        .btn-nizam-outline:hover {
+            border-color: #1e3a8a;
+            color: #1e3a8a;
+        }
+
+    /* BADGE */
+
+    .badge-pending {
+        background: #fff7ed;
+        color: #9a3412;
+        border: 1px solid #ffedd5;
+    }
+
+    /* ===== RESPONSIVE ===== */
+
+    @@media (max-width: 768px) {
+
+        .mgmt-card {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table thead th,
+        .table tbody td {
+            padding: 12px;
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            font-size: 0.75rem;
+            padding: 6px 10px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+
+        .mgmt-card h4 {
+            font-size: 1.1rem;
+        }
+
+        .mgmt-card p {
+            font-size: 0.8rem;
+        }
+
+        .d-flex.gap-2 {
+            flex-wrap: wrap;
+        }
+
+        .table tbody td {
+            font-size: 0.8rem;
+        }
+    }
+
+</style>
+
+<div class="container-fluid">
+
+    <!-- HEADER -->
+
+    <div class="mgmt-card shadow-sm d-flex justify-content-between align-items-center">
+
+        <div>
+
+            <h4 class="fw-bold mb-1 text-white">
+                Jamaat Administration
+            </h4>
+
+            <p class="mb-0 opacity-75 small">
+                Review community needs and manage local membership.
+            </p>
+
+        </div>
+
+        <a asp-action="Members"
+               class="btn btn-light fw-bold px-4 rounded-pill">
+
+            <i class="bi bi-people-fill me-2"></i>
+            Manage Members
+
+        </a>
+
+    </div>
+
+    <!-- ALERT -->
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert @((bool?)TempData["Success"] == true ? "alert-success" : "alert-danger") border-0 shadow-sm mb-4">
+
+            <i class="bi bi-info-circle-fill me-2"></i>
+            @TempData["Message"]
+
+        </div>
+    }
+
+    <!-- PENDING -->
+
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-hourglass-split me-2 text-warning"></i>
+            Pending Reviews
+        </h5>
+
+        <span class="badge badge-pending rounded-pill px-3">
+            @Model.Count() Awaiting Action
+        </span>
+
+    </div>
+
+    <div class="table-container mb-5 table-responsive">
+
+        <table class="table mb-0">
+
+            <thead>
+
+                <tr>
+                    <th>Date</th>
+                    <th>Member</th>
+                    <th>Request</th>
+                    <th class="text-center">Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="text-center py-5 text-muted">
+                            No pending requests found.
+                        </td>
+                    </tr>
+                }
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td class="text-muted small">
+                            @item.DateCreated.ToString("MMM dd, yyyy")
+                        </td>
+
+                        <td class="fw-bold">
+                            @(item.User?.FullName ?? "Member Not Found")
+                        </td>
+
+                        <td>
+                            <div class="fw-bold">@item.Title</div>
+                            <div class="text-muted small text-truncate" style="max-width:250px;">
+                                @item.Description
+                            </div>
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+                                <form asp-action="Approve" method="post">
+                                    <input type="hidden" name="requestId" value="@item.Id" />
+                                    <button class="btn btn-sm btn-nizam-blue">Approve</button>
+                                </form>
+
+                                <form asp-action="Reject" method="post">
+                                    <input type="hidden" name="requestId" value="@item.Id" />
+                                    <button class="btn btn-sm btn-nizam-outline">Reject</button>
+                                </form>
+
+                                <form asp-action="Delete" method="post"
+                                      onsubmit="return confirm('Permanently delete?');">
+
+                                    <input type="hidden" name="requestId" value="@item.Id" />
+
+                                    <button class="btn btn-sm btn-light text-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- APPROVED -->
+
+    <div class="table-container table-responsive">
+
+        <table class="table mb-0">
+
+            <thead>
+
+                <tr>
+                    <th>Date</th>
+                    <th>Member</th>
+                    <th>Title</th>
+                    <th class="text-center">Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (!approvedRequests.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="text-center py-5 text-muted">
+                            No approved requests yet.
+                        </td>
+                    </tr>
+                }
+
+                @foreach (var item in approvedRequests)
+                {
+                    <tr>
+
+                        <td class="text-muted small">
+                            @item.DateCreated.ToString("MMM dd, yyyy")
+                        </td>
+
+                        <td class="fw-bold">
+                            @(item.User?.FullName ?? "Member Not Found")
+                        </td>
+
+                        <td class="fw-bold">
+                            @item.Title
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+                                <form asp-action="ShareGlobally" method="post">
+                                    <input type="hidden" name="requestId" value="@item.Id" />
+                                    <button class="btn btn-sm btn-nizam-blue">
+                                        <i class="bi bi-globe me-1"></i> Share
+                                    </button>
+                                </form>
+
+                                <form asp-action="Delete" method="post"
+                                      onsubmit="return confirm('Permanently delete?');">
+
+                                    <input type="hidden" name="requestId" value="@item.Id" />
+
+                                    <button class="btn btn-sm btn-light text-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

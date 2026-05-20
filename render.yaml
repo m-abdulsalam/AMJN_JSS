@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: AMJN_JSS # Your project name
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+
+    envVars:
+      # This key MUST match the name in your builder.Configuration.GetConnectionString("...")
+      - key: ConnectionStrings__JSSContext
+        fromDatabase:
+          name: jss-db
+          property: connectionString
+
+databases:
+  - name: jss-db
+    databaseName: jss_system_db
+    user: jss_admin
+    plan: free
+    region: oregon # You can change this to your closest region
